@@ -66,6 +66,10 @@ body{transition:background .2s,color .2s}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;font-size:14px;line-height:1.5}
 a{color:inherit;text-decoration:none}
+.skip-link{position:absolute;left:8px;top:-48px;z-index:1000;padding:8px 14px;background:var(--accent);color:#fff;border-radius:var(--r);font-size:13px;font-weight:600;transition:top .15s}
+.skip-link:focus{top:8px;outline:2px solid var(--text);outline-offset:2px}
+main:focus{outline:none}
+@media(prefers-reduced-motion:reduce){.skip-link{transition:none}}
 .wrap{max-width:1280px;margin:0 auto;padding:0 1.5rem}
 @media(min-width:1400px){.wrap{max-width:min(1760px,100%)}}
 .nuances{font-size:11px;color:var(--text2);max-width:180px;line-height:1.5}
@@ -464,6 +468,7 @@ tbody.fade-in,.cards.fade-in{animation:fadeIn .18s ease}
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main-content">Skip to results</a>
 
 <header>
  <div class="wrap">
@@ -492,7 +497,7 @@ tbody.fade-in,.cards.fade-in{animation:fadeIn .18s ease}
  </div>
 </header>
 
-<main>
+<main id="main-content" tabindex="-1">
  <div class="wrap">
   <div class="affiliate-note">
    <i class="ti ti-info-circle" style="font-size:13px"></i>
@@ -999,7 +1004,7 @@ tbody.fade-in,.cards.fade-in{animation:fadeIn .18s ease}
   <div class="ftr">
    <div>
     <div>© <span id="cur-year"></span> WhatWatts · Independent USB Testing Database</div>
-    <div>As an Amazon Associate I earn from qualifying purchases. All measurements are independently tested with Power-Z, WITRN, FNB58, oscilloscope and thermal camera. Prices reflect the cost at time of testing and may have changed since — check the Buy link for current pricing.</div>
+    <div>As an Amazon Associate I earn from qualifying purchases. All measurements are independently tested with Power-Z, WITRN, FNB58, oscilloscope and thermal camera. Values marked ≈ are calculated from measurements (for example resistance per meter = measured resistance ÷ cable length). Prices reflect the cost at time of testing and may have changed since — check the Buy link for current pricing.</div>
    </div>
    <div><a href="best/" style="color:var(--text3)">Rankings →</a> &nbsp;·&nbsp; <a href="https://www.youtube.com/@What_Watts" target="_blank" rel="noopener" style="color:var(--text3)">YouTube →</a></div>
   </div>
@@ -2172,7 +2177,7 @@ const CARD_DEF={
     tags:r=>[r.conn&&escAttr(r.conn), isNum(r.len)&&lenStr(r.len), r.display&&'📺 Display'],
     met:r=>{
       const ex=isNum(r.spd)&&isNum(r.adv_spd)&&r.spd>r.adv_spd;
-      return [[isNum(r.pwr)?r.pwr+' W':DASH,'max power'],[r.spd_lbl?escAttr(ex&&r.real_spd?r.real_spd:r.spd_lbl):DASH,ex?'real speed':'speed'],[resStr(r.res,r)+(isNum(r._resM)?`<span class="pm ${rc(r._resM)}">${r._resM} mΩ/m</span>`:''),'resistance']];
+      return [[isNum(r.pwr)?r.pwr+' W':DASH,'max power'],[r.spd_lbl?escAttr(ex&&r.real_spd?r.real_spd:r.spd_lbl):DASH,ex?'real speed':'speed'],[resStr(r.res,r)+(isNum(r._resM)?`<span class="pm ${rc(r._resM)}" title="${PM_TIP}">≈ ${r._resM} mΩ/m</span>`:''),'resistance']];
     }
   },
   chargers:{
